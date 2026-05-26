@@ -1,0 +1,353 @@
+
+@import "tailwindcss";
+@import "tw-animate-css";
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap');
+/* ============================================================
+   PALETTE  —  60 · 30 · 10
+   60%  Linen / warm-white canvas
+   30%  Slate / charcoal type & structure
+   10%  Warm amber-gold accent
+   ============================================================ */
+
+@custom-variant dark (&:is(.dark *));
+
+:root {
+  /* ── 60% CANVAS ── */
+  --canvas:        #F7F5F2;   /* warm off-white */
+  --canvas-2:      #EFEDE8;   /* slightly deeper cream */
+  --canvas-3:      #E6E3DC;   /* card/panel surfaces */
+  --canvas-border: #D9D6CF;   /* subtle dividers */
+
+  /* ── 30% STRUCTURE ── */
+  --ink:           #1C1917;   /* near-black headlines */
+  --ink-2:         #44403C;   /* body copy */
+  --ink-3:         #78716C;   /* secondary / captions */
+  --ink-4:         #A8A29E;   /* placeholders / muted */
+
+  /* ── 10% ACCENT ── */
+  --gold:          #B45309;   /* warm amber – sparingly */
+  --gold-light:    #D97706;
+  --gold-bg:       #FEF3C7;   /* accent pill background */
+  --gold-border:   #FDE68A;
+
+  /* ── COMPONENT TOKENS ── */
+  --radius:  0.625rem;
+
+  /* shadcn / Tailwind v4 tokens */
+  --background:           #F7F5F2;
+  --foreground:           #1C1917;
+  --card:                 #FFFFFF;
+  --card-foreground:      #1C1917;
+  --popover:              #FFFFFF;
+  --popover-foreground:   #1C1917;
+  --primary:              #1C1917;
+  --primary-foreground:   #F7F5F2;
+  --secondary:            #EFEDE8;
+  --secondary-foreground: #44403C;
+  --muted:                #EFEDE8;
+  --muted-foreground:     #78716C;
+  --accent:               #FEF3C7;
+  --accent-foreground:    #92400E;
+  --destructive:          #DC2626;
+  --destructive-foreground: #FFFFFF;
+  --border:               #D9D6CF;
+  --input:                #EFEDE8;
+  --ring:                 #B45309;
+
+  --chart-1: #B45309;
+  --chart-2: #44403C;
+  --chart-3: #78716C;
+  --chart-4: #D97706;
+  --chart-5: #1C1917;
+
+  --sidebar:                #F7F5F2;
+  --sidebar-foreground:     #44403C;
+  --sidebar-primary:        #1C1917;
+  --sidebar-primary-foreground: #F7F5F2;
+  --sidebar-accent:         #FEF3C7;
+  --sidebar-accent-foreground: #92400E;
+  --sidebar-border:         #D9D6CF;
+  --sidebar-ring:           #B45309;
+}
+
+/* ── GLOBAL ── */
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+html { scroll-behavior: smooth; }
+
+body {
+   background:
+    radial-gradient(circle at top left, #f9f5ef 0%, #f4efe8 40%, #efe8de 100%);
+  background-color: var(--canvas);
+  color: var(--ink-2);
+  font-family: 'Geist', sans-serif;
+  font-size: 15px;
+  line-height: 1.6;
+  overflow-x: hidden;
+  -webkit-font-smoothing: antialiased;
+}
+
+h1,
+h2,
+h3,
+h4 {
+  font-family: 'Inter', sans-serif;
+
+  font-weight: 900;
+
+  line-height: 0.88;
+
+  letter-spacing: -0.09em;
+
+  color: #151210;
+}
+
+p { line-height: 1.75; color: var(--ink-2); }
+
+a { text-decoration: none; color: inherit; }
+
+::selection { background: rgba(180,83,9,0.12); color: var(--gold); }
+
+::-webkit-scrollbar { width: 5px; }
+::-webkit-scrollbar-track { background: var(--canvas); }
+::-webkit-scrollbar-thumb { background: var(--canvas-border); border-radius: 999px; }
+::-webkit-scrollbar-thumb:hover { background: var(--ink-4); }
+
+/* ── SUBTLE TEXTURE — fine grain overlay ── */
+body::after {
+   background:
+    radial-gradient(circle at top left, #f9f5ef 0%, #f4efe8 40%, #efe8de 100%);
+  content: '';
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 9999;
+  opacity: 0.025;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)'/%3E%3C/svg%3E");
+  background-size: 200px;
+}
+
+/* ── CARD ── */
+.card-light {
+  background: #FFFFFF;
+  border: 1px solid var(--canvas-border);
+  border-radius: 16px;
+  box-shadow: 0 1px 3px rgba(28,25,23,0.04), 0 4px 16px rgba(28,25,23,0.03);
+  transition: box-shadow 0.25s ease, transform 0.25s ease;
+}
+.card-light:hover {
+  box-shadow: 0 4px 24px rgba(28,25,23,0.09), 0 1px 4px rgba(28,25,23,0.05);
+  transform: translateY(-2px);
+}
+
+/* ── SURFACE (slightly off-white) ── */
+.surface {
+  background: var(--canvas-2);
+  border: 1px solid var(--canvas-border);
+  border-radius: 14px;
+}
+
+/* ── PRIMARY BUTTON ── */
+.btn-primary {
+  background: var(--ink);
+  color: var(--canvas);
+  border: none;
+  font-family: 'Geist', sans-serif;
+  font-weight: 500;
+  font-size: 0.875rem;
+  letter-spacing: 0.01em;
+  cursor: pointer;
+  transition: all 0.22s ease;
+  position: relative;
+  overflow: hidden;
+}
+.btn-primary:hover {
+  background: var(--ink-2);
+  transform: translateY(-1px);
+  box-shadow: 0 6px 20px rgba(28,25,23,0.2);
+}
+.btn-primary:active { transform: scale(0.98); }
+.btn-primary:disabled { opacity: 0.4; cursor: not-allowed; transform: none; }
+
+/* ── OUTLINE BUTTON ── */
+.btn-outline {
+  background: transparent;
+  border: 1px solid var(--canvas-border);
+  color: var(--ink-2);
+  font-family: 'Geist', sans-serif;
+  font-weight: 500;
+  font-size: 0.875rem;
+  cursor: pointer;
+  transition: all 0.22s ease;
+}
+.btn-outline:hover {
+  background: var(--canvas-2);
+  border-color: var(--ink-4);
+  color: var(--ink);
+}
+.btn-outline:active { transform: scale(0.98); }
+
+/* ── GOLD ACCENT BUTTON ── */
+.btn-gold {
+  background: var(--gold);
+  color: #FFFFFF;
+  border: none;
+  font-family: 'Geist', sans-serif;
+  font-weight: 600;
+  font-size: 0.875rem;
+  cursor: pointer;
+  transition: all 0.22s ease;
+}
+.btn-gold:hover {
+  background: var(--gold-light);
+  transform: translateY(-1px);
+  box-shadow: 0 6px 20px rgba(180,83,9,0.25);
+}
+.btn-gold:active { transform: scale(0.98); }
+
+/* ── PILL BADGE ── */
+.pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 4px 12px;
+  border-radius: 999px;
+  font-size: 0.7rem;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+.pill-gold {
+  background: var(--gold-bg);
+  border: 1px solid var(--gold-border);
+  color: var(--gold);
+}
+.pill-ink {
+  background: rgba(28,25,23,0.06);
+  border: 1px solid rgba(28,25,23,0.12);
+  color: var(--ink-2);
+}
+
+/* ── FORM INPUTS ── */
+.form-input {
+  background: #FFFFFF;
+  border: 1px solid var(--canvas-border);
+  color: var(--ink);
+  font-family: 'Geist', sans-serif;
+  font-size: 0.875rem;
+  transition: border-color 0.2s, box-shadow 0.2s;
+  border-radius: 10px;
+}
+.form-input::placeholder { color: var(--ink-4); }
+.form-input:focus {
+  outline: none;
+  border-color: var(--ink-3);
+  box-shadow: 0 0 0 3px rgba(28,25,23,0.06);
+}
+
+.form-select {
+  background: #FFFFFF;
+  border: 1px solid var(--canvas-border);
+  color: var(--ink);
+  font-family: 'Geist', sans-serif;
+  font-size: 0.875rem;
+  border-radius: 10px;
+  cursor: pointer;
+  transition: border-color 0.2s;
+}
+.form-select:focus {
+  outline: none;
+  border-color: var(--ink-3);
+  box-shadow: 0 0 0 3px rgba(28,25,23,0.06);
+}
+.form-select option { background: #FFFFFF; color: var(--ink); }
+
+/* ── DIVIDER ── */
+.divider {
+  height: 1px;
+  background: var(--canvas-border);
+}
+
+/* ── LABEL ── */
+.field-label {
+  font-size: 0.72rem;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--ink-3);
+  display: block;
+  margin-bottom: 8px;
+}
+
+/* ── PAGE FADE ── */
+.page-enter {
+  animation: fadeUp 0.45s ease forwards;
+}
+@keyframes fadeUp {
+  from { opacity: 0; transform: translateY(16px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+/* ── SHIMMER SKELETON ── */
+.skeleton {
+  background: linear-gradient(
+    90deg,
+    var(--canvas-2) 25%,
+    var(--canvas-3) 50%,
+    var(--canvas-2) 75%
+  );
+  background-size: 200% 100%;
+  animation: shimmer 1.5s infinite;
+  border-radius: 6px;
+}
+@keyframes shimmer {
+  0%   { background-position: 200% 0; }
+  100% { background-position: -200% 0; }
+}
+
+/* ── SIDEBAR ACTIVE STATE ── */
+.nav-item-active {
+  background: var(--canvas-3);
+  color: var(--ink);
+  font-weight: 500;
+}
+
+/* ── INDIA SKELETON alias ── */
+.india-skeleton { background: linear-gradient(90deg, var(--canvas-2) 25%, var(--canvas-3) 50%, var(--canvas-2) 75%); background-size: 200% 100%; animation: shimmer 1.5s infinite; border-radius: 6px; }
+
+/* ── TRANSITIONS ── */
+button { transition: all 0.2s ease; font-family: 'Geist', sans-serif; }
+button:active { transform: scale(0.98); }
+
+/* ── FOCUS RING ── */
+:focus-visible {
+  outline: 2px solid var(--gold);
+  outline-offset: 3px;
+  border-radius: 4px;
+}
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  opacity: 0.035;
+  z-index: 9999;
+
+  background-image:
+    radial-gradient(#000 0.9px, transparent 0.4px);
+
+  background-size: 8px 8px;
+}
+.card-light {
+  transition:
+    transform 0.4s ease,
+    box-shadow 0.4s ease;
+}
+
+.card-light:hover {
+  transform: translateY(-4px);
+  box-shadow:
+    0 40px 100px rgba(0,0,0,0.1);
+}
+nav a:first-child {
+  transform: skewX(-8deg);
+}
